@@ -1,0 +1,356 @@
+/* =================================================
+   FC MOBILE STYLE UI
+   ================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+
+:root {
+  --glass-bg: rgba(10, 20, 80, 0.35);
+  --glass-border: rgba(255, 255, 255, 0.12);
+
+  --gold-1: #fff7d1;
+  --gold-2: #f5e7aa;
+  --gold-3: #e7cd7a;
+  --gold-4: #d6b45a;
+  --gold-shadow: #b28d39;
+
+  --text-main: #ffffff;
+  --text-soft: rgba(255,255,255,0.7);
+}
+
+/* RESET */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  color:white;
+}
+
+/* BODY */
+body{
+  font-family:'Poppins',sans-serif;
+
+  background:
+    radial-gradient(circle at top right, rgba(80,160,255,0.35), transparent 30%),
+    radial-gradient(circle at bottom left, rgba(0,100,255,0.25), transparent 40%),
+    linear-gradient(
+      135deg,
+      #071a75 0%,
+      #0a2fa5 25%,
+      #123dc7 55%,
+      #1f57d9 75%,
+      #4f92ff 100%
+    );
+
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:var(--text-main);
+  overflow-x:hidden;
+}
+
+/* EFECTO BRILLO FC */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+
+  background:
+    radial-gradient(circle at 80% 10%, rgba(255,255,255,0.12), transparent 20%),
+    radial-gradient(circle at 15% 85%, rgba(255,255,255,0.08), transparent 25%),
+    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), transparent 50%);
+
+  pointer-events:none;
+}
+
+.title2{
+  color:white;
+}
+
+#title2{
+  width:100%;
+}
+
+/* =========================
+   CONTENEDOR
+========================= */
+
+.container{
+  width:100%;
+  max-width:450px;
+  padding:20px;
+}
+
+.content-box{
+  background:var(--glass-bg);
+  backdrop-filter:blur(12px);
+
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+
+  padding:40px 30px;
+  text-align:center;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,0.35),
+    inset 0 1px 0 rgba(255,255,255,0.1);
+}
+
+.content-box h2{
+  color:white;
+}
+
+/* =========================
+   SECCIONES
+========================= */
+
+.section{
+  display:none;
+  flex-direction:column;
+  animation:fadeZoom .5s ease;
+}
+
+.section.active{
+  display:flex;
+}
+
+@keyframes fadeZoom{
+  from{
+    opacity:0;
+    transform:scale(.9);
+  }
+  to{
+    opacity:1;
+    transform:scale(1);
+  }
+}
+
+/* =========================
+   TEXTOS
+========================= */
+
+h2{
+  font-size:28px;
+  font-weight:700;
+  color:white;
+}
+
+p{
+  font-size:12px;
+  color:var(--text-soft);
+  letter-spacing:1px;
+  margin-top:5px;
+}
+
+/* =========================
+   INPUTS
+========================= */
+
+.input-group{
+  margin-top:25px;
+}
+
+input{
+  width:100%;
+  padding:15px;
+
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,0.15);
+
+  background:rgba(0,0,0,0.25);
+  color:white;
+
+  text-align:center;
+  font-size:15px;
+
+  transition:.3s;
+}
+
+input::placeholder{
+  color:rgba(255,255,255,.55);
+}
+
+input:focus{
+  outline:none;
+  border-color:#79aaff;
+
+  box-shadow:
+    0 0 15px rgba(121,170,255,.5);
+}
+
+/* =========================
+   BOTONES DORADOS FC
+========================= */
+
+button{
+  margin-top:25px;
+  width:100%;
+  padding:15px;
+
+  border:none;
+  border-radius:14px;
+
+  font-size:15px;
+  font-weight:700;
+
+  color:#2d2400;
+
+  background:linear-gradient(
+    180deg,
+    var(--gold-1) 0%,
+    var(--gold-2) 35%,
+    var(--gold-3) 70%,
+    var(--gold-4) 100%
+  );
+
+  box-shadow:
+    0 4px 0 var(--gold-shadow),
+    0 10px 20px rgba(0,0,0,.35);
+
+  cursor:pointer;
+  transition:.2s ease;
+}
+
+button:hover{
+  transform:translateY(-2px);
+
+  box-shadow:
+    0 6px 0 var(--gold-shadow),
+    0 15px 25px rgba(0,0,0,.4);
+}
+
+button:active{
+  transform:translateY(2px);
+
+  box-shadow:
+    0 2px 0 var(--gold-shadow),
+    0 5px 10px rgba(0,0,0,.3);
+}
+
+/* =========================
+   TARJETAS
+========================= */
+
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin-top:25px;
+}
+
+.card{
+  border-radius:14px;
+  overflow:hidden;
+
+  background:rgba(255,255,255,.06);
+
+  border:1px solid rgba(255,255,255,.1);
+
+  transition:.3s;
+  cursor:pointer;
+}
+
+.card img{
+  width:100%;
+  display:block;
+}
+
+.card:hover{
+  transform:translateY(-4px) scale(1.05);
+
+  border-color:#8bb6ff;
+
+  box-shadow:
+    0 0 20px rgba(139,182,255,.5);
+}
+
+.card.selected{
+  border:2px solid #ffd76d;
+
+  box-shadow:
+    0 0 20px rgba(255,215,109,.8);
+}
+
+/* =========================
+   SPINNER
+========================= */
+
+.spinner{
+  width:70px;
+  height:70px;
+
+  margin:30px auto;
+
+  border-radius:50%;
+  position:relative;
+}
+
+.spinner::before,
+.spinner::after{
+  content:"";
+  position:absolute;
+
+  width:100%;
+  height:100%;
+
+  border-radius:50%;
+  border:3px solid transparent;
+}
+
+.spinner::before{
+  border-top:3px solid #78a7ff;
+  animation:spin 1s linear infinite;
+}
+
+.spinner::after{
+  border-bottom:3px solid #ffd76d;
+  animation:spinReverse 1.2s linear infinite;
+}
+
+@keyframes spin{
+  100%{
+    transform:rotate(360deg);
+  }
+}
+
+@keyframes spinReverse{
+  100%{
+    transform:rotate(-360deg);
+  }
+}
+
+#loadingText{
+  color:#ffd76d;
+  font-weight:600;
+  margin-top:10px;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+.logo{
+  width:100%;
+  margin-bottom:20px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:500px){
+
+  .container{
+    padding:15px;
+  }
+
+  .content-box{
+    padding:30px 20px;
+  }
+
+  h2{
+    font-size:24px;
+  }
+
+}
