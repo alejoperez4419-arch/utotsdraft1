@@ -1,65 +1,106 @@
 /* =================================================
-   FC MOBILE STYLE UI
+   FUTURISTIC CYBER GAMER UI
    ================================================= */
 
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap');
 
-:root {
-  --glass-bg: rgba(10, 20, 80, 0.35);
-  --glass-border: rgba(255, 255, 255, 0.12);
+:root{
 
-  --gold-1: #fff7d1;
-  --gold-2: #f5e7aa;
-  --gold-3: #e7cd7a;
-  --gold-4: #d6b45a;
-  --gold-shadow: #b28d39;
+  /* COLORES PRINCIPALES */
+  --bg-1:#020617;
+  --bg-2:#07142e;
+  --bg-3:#0b1f45;
 
-  --text-main: #ffffff;
-  --text-soft: rgba(255,255,255,0.7);
+  /* NEON */
+  --cyan:#00eaff;
+  --blue:#4f8cff;
+  --purple:#8a5cff;
+  --pink:#ff4fd8;
+
+  /* DORADO */
+  --gold-1:#fff6c9;
+  --gold-2:#f7df92;
+  --gold-3:#e8c65f;
+  --gold-4:#cfa23c;
+  --gold-shadow:#8d6919;
+
+  /* TEXTOS */
+  --text:#ffffff;
+  --soft:rgba(255,255,255,.75);
+
+  /* GLASS */
+  --glass:rgba(12,20,45,.55);
+  --border:rgba(255,255,255,.12);
+
 }
 
-/* RESET */
+/* =========================
+   RESET
+========================= */
+
 *{
   margin:0;
   padding:0;
   box-sizing:border-box;
-  color:white;
 }
 
-/* BODY */
-body{
-  font-family:'Poppins',sans-serif;
+html{
+  scroll-behavior:smooth;
+}
 
-  background:
-    radial-gradient(circle at top right, rgba(80,160,255,0.35), transparent 30%),
-    radial-gradient(circle at bottom left, rgba(0,100,255,0.25), transparent 40%),
-    linear-gradient(
-      135deg,
-      #071a75 0%,
-      #0a2fa5 25%,
-      #123dc7 55%,
-      #1f57d9 75%,
-      #4f92ff 100%
-    );
+body{
+
+  font-family:'Poppins',sans-serif;
+  color:var(--text);
 
   min-height:100vh;
+
   display:flex;
   justify-content:center;
   align-items:center;
-  color:var(--text-main);
+
   overflow-x:hidden;
+  position:relative;
+
+  background:
+  radial-gradient(circle at 15% 20%, rgba(0,234,255,.15), transparent 25%),
+  radial-gradient(circle at 85% 15%, rgba(138,92,255,.15), transparent 25%),
+  radial-gradient(circle at 50% 90%, rgba(79,140,255,.12), transparent 30%),
+  linear-gradient(
+    145deg,
+    var(--bg-1) 0%,
+    var(--bg-2) 45%,
+    var(--bg-3) 100%
+  );
 }
 
-/* EFECTO BRILLO FC */
+/* GRID FUTURISTA */
+
 body::before{
   content:"";
   position:fixed;
   inset:0;
 
+  background-image:
+  linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+  linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+
+  background-size:40px 40px;
+
+  opacity:.35;
+
+  pointer-events:none;
+}
+
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+
   background:
-    radial-gradient(circle at 80% 10%, rgba(255,255,255,0.12), transparent 20%),
-    radial-gradient(circle at 15% 85%, rgba(255,255,255,0.08), transparent 25%),
-    radial-gradient(circle at 50% 50%, rgba(255,255,255,0.03), transparent 50%);
+  radial-gradient(circle at center,
+  rgba(0,234,255,.08),
+  transparent 60%);
 
   pointer-events:none;
 }
@@ -78,27 +119,77 @@ body::before{
 
 .container{
   width:100%;
-  max-width:450px;
+  max-width:470px;
   padding:20px;
+  position:relative;
+  z-index:5;
 }
 
 .content-box{
-  background:var(--glass-bg);
-  backdrop-filter:blur(12px);
 
-  border:1px solid var(--glass-border);
-  border-radius:24px;
+  position:relative;
+
+  background:var(--glass);
+
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+
+  border:1px solid var(--border);
+
+  border-radius:28px;
 
   padding:40px 30px;
+
   text-align:center;
 
+  overflow:hidden;
+
   box-shadow:
-    0 15px 40px rgba(0,0,0,0.35),
-    inset 0 1px 0 rgba(255,255,255,0.1);
+  0 0 25px rgba(0,234,255,.15),
+  0 0 50px rgba(79,140,255,.15),
+  0 20px 60px rgba(0,0,0,.55);
 }
 
-.content-box h2{
-  color:white;
+.content-box::before{
+
+  content:"";
+
+  position:absolute;
+  top:-150px;
+  left:-150px;
+
+  width:300px;
+  height:300px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+    circle,
+    rgba(0,234,255,.18),
+    transparent 70%
+  );
+}
+
+.content-box::after{
+
+  content:"";
+
+  position:absolute;
+  right:-140px;
+  bottom:-140px;
+
+  width:280px;
+  height:280px;
+
+  border-radius:50%;
+
+  background:
+  radial-gradient(
+    circle,
+    rgba(138,92,255,.18),
+    transparent 70%
+  );
 }
 
 /* =========================
@@ -108,7 +199,7 @@ body::before{
 .section{
   display:none;
   flex-direction:column;
-  animation:fadeZoom .5s ease;
+  animation:fadeZoom .45s ease;
 }
 
 .section.active{
@@ -116,31 +207,43 @@ body::before{
 }
 
 @keyframes fadeZoom{
+
   from{
     opacity:0;
-    transform:scale(.9);
+    transform:translateY(15px) scale(.96);
   }
+
   to{
     opacity:1;
-    transform:scale(1);
+    transform:translateY(0) scale(1);
   }
 }
 
 /* =========================
-   TEXTOS
+   TITULOS
 ========================= */
 
 h2{
-  font-size:28px;
-  font-weight:700;
+
+  font-size:30px;
+  font-weight:800;
+
   color:white;
+
+  text-shadow:
+  0 0 10px rgba(0,234,255,.45),
+  0 0 25px rgba(79,140,255,.35);
 }
 
 p{
+
+  margin-top:8px;
+
   font-size:12px;
-  color:var(--text-soft);
+  color:var(--soft);
+
   letter-spacing:1px;
-  margin-top:5px;
+  line-height:1.5;
 }
 
 /* =========================
@@ -152,80 +255,107 @@ p{
 }
 
 input{
+
   width:100%;
-  padding:15px;
 
-  border-radius:14px;
-  border:1px solid rgba(255,255,255,0.15);
+  padding:16px;
 
-  background:rgba(0,0,0,0.25);
+  border-radius:16px;
+
+  border:1px solid rgba(255,255,255,.12);
+
+  background:
+  linear-gradient(
+    180deg,
+    rgba(255,255,255,.06),
+    rgba(255,255,255,.02)
+  );
+
   color:white;
 
   text-align:center;
+
   font-size:15px;
+  font-weight:500;
 
   transition:.3s;
 }
 
 input::placeholder{
-  color:rgba(255,255,255,.55);
+  color:rgba(255,255,255,.45);
 }
 
 input:focus{
+
   outline:none;
-  border-color:#79aaff;
+
+  border-color:var(--cyan);
 
   box-shadow:
-    0 0 15px rgba(121,170,255,.5);
+  0 0 15px rgba(0,234,255,.5),
+  0 0 35px rgba(0,234,255,.25);
+
+  transform:translateY(-2px);
 }
 
 /* =========================
-   BOTONES DORADOS FC
+   BOTON GAMER PREMIUM
 ========================= */
 
 button{
+
   margin-top:25px;
+
   width:100%;
-  padding:15px;
+
+  padding:16px;
 
   border:none;
-  border-radius:14px;
+  border-radius:16px;
 
   font-size:15px;
-  font-weight:700;
+  font-weight:800;
 
-  color:#2d2400;
+  color:#1a1300;
 
-  background:linear-gradient(
+  cursor:pointer;
+
+  background:
+  linear-gradient(
     180deg,
     var(--gold-1) 0%,
-    var(--gold-2) 35%,
+    var(--gold-2) 30%,
     var(--gold-3) 70%,
     var(--gold-4) 100%
   );
 
   box-shadow:
-    0 4px 0 var(--gold-shadow),
-    0 10px 20px rgba(0,0,0,.35);
+  0 4px 0 var(--gold-shadow),
+  0 0 25px rgba(232,198,95,.45),
+  0 15px 35px rgba(0,0,0,.45);
 
-  cursor:pointer;
-  transition:.2s ease;
+  transition:.25s;
 }
 
 button:hover{
-  transform:translateY(-2px);
+
+  transform:
+  translateY(-3px)
+  scale(1.02);
 
   box-shadow:
-    0 6px 0 var(--gold-shadow),
-    0 15px 25px rgba(0,0,0,.4);
+  0 6px 0 var(--gold-shadow),
+  0 0 35px rgba(232,198,95,.6),
+  0 20px 45px rgba(0,0,0,.55);
 }
 
 button:active{
+
   transform:translateY(2px);
 
   box-shadow:
-    0 2px 0 var(--gold-shadow),
-    0 5px 10px rgba(0,0,0,.3);
+  0 2px 0 var(--gold-shadow),
+  0 10px 20px rgba(0,0,0,.35);
 }
 
 /* =========================
@@ -233,19 +363,28 @@ button:active{
 ========================= */
 
 .cards-grid{
+
   display:grid;
   grid-template-columns:repeat(3,1fr);
+
   gap:15px;
   margin-top:25px;
 }
 
 .card{
-  border-radius:14px;
+
+  border-radius:18px;
+
   overflow:hidden;
 
-  background:rgba(255,255,255,.06);
+  background:
+  linear-gradient(
+    180deg,
+    rgba(255,255,255,.08),
+    rgba(255,255,255,.03)
+  );
 
-  border:1px solid rgba(255,255,255,.1);
+  border:1px solid rgba(255,255,255,.08);
 
   transition:.3s;
   cursor:pointer;
@@ -257,55 +396,81 @@ button:active{
 }
 
 .card:hover{
-  transform:translateY(-4px) scale(1.05);
 
-  border-color:#8bb6ff;
+  transform:
+  translateY(-6px)
+  scale(1.05);
+
+  border-color:var(--cyan);
 
   box-shadow:
-    0 0 20px rgba(139,182,255,.5);
+  0 0 25px rgba(0,234,255,.45);
 }
 
 .card.selected{
-  border:2px solid #ffd76d;
+
+  border:2px solid var(--gold-3);
 
   box-shadow:
-    0 0 20px rgba(255,215,109,.8);
+  0 0 25px rgba(232,198,95,.7),
+  0 0 40px rgba(232,198,95,.4);
 }
 
 /* =========================
-   SPINNER
+   SPINNER CYBER
 ========================= */
 
 .spinner{
-  width:70px;
-  height:70px;
+
+  width:80px;
+  height:80px;
 
   margin:30px auto;
 
   border-radius:50%;
+
   position:relative;
 }
 
 .spinner::before,
 .spinner::after{
+
   content:"";
+
   position:absolute;
 
   width:100%;
   height:100%;
 
   border-radius:50%;
-  border:3px solid transparent;
 }
 
 .spinner::before{
-  border-top:3px solid #78a7ff;
+
+  border:
+  4px solid transparent;
+
+  border-top:
+  4px solid var(--cyan);
+
   animation:spin 1s linear infinite;
+
+  box-shadow:
+  0 0 15px var(--cyan);
 }
 
 .spinner::after{
-  border-bottom:3px solid #ffd76d;
+
+  border:
+  4px solid transparent;
+
+  border-bottom:
+  4px solid var(--gold-3);
+
   animation:spinReverse 1.2s linear infinite;
+
+  box-shadow:
+  0 0 15px var(--gold-3);
 }
 
 @keyframes spin{
@@ -321,9 +486,15 @@ button:active{
 }
 
 #loadingText{
-  color:#ffd76d;
-  font-weight:600;
-  margin-top:10px;
+
+  color:var(--gold-2);
+
+  font-weight:700;
+
+  text-shadow:
+  0 0 10px rgba(232,198,95,.55);
+
+  margin-top:12px;
 }
 
 /* =========================
@@ -331,8 +502,12 @@ button:active{
 ========================= */
 
 .logo{
+
   width:100%;
-  margin-bottom:20px;
+  margin-bottom:22px;
+
+  filter:
+  drop-shadow(0 0 10px rgba(0,234,255,.3));
 }
 
 /* =========================
@@ -342,11 +517,11 @@ button:active{
 @media(max-width:500px){
 
   .container{
-    padding:15px;
+    padding:14px;
   }
 
   .content-box{
-    padding:30px 20px;
+    padding:30px 22px;
   }
 
   h2{
